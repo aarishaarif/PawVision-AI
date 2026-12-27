@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: pawvision-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: PAWVISION_ENVIRONMENT
+        value: production
+      - key: PAWVISION_MODEL_DIR
+        value: /tmp/pawvision-models
+      - key: PAWVISION_INFERENCE_FORMAT
+        value: tflite
+      - key: PAWVISION_HF_REPO_ID
+        value: ArishaArif123/pawvision-ai-models
+      - key: PAWVISION_HF_REVISION
+        value: main
+      - key: PAWVISION_HF_TOKEN
+        sync: false
+      - key: PAWVISION_ALLOWED_ORIGINS
+        sync: false
+      - key: PAWVISION_VALIDATOR_TFLITE_FILENAME
+        value: validator_mobilenet_v2.tflite
+      - key: PAWVISION_VALIDATOR_LABELS_FILENAME
+        value: imagenet_class_index.json
+      - key: PAWVISION_VALIDATOR_INFERENCE_FORMAT
+        value: tflite

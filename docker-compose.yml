@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      PAWVISION_MODEL_DIR: /app/models
+      PAWVISION_HF_REPO_ID: ArishaArif123/pawvision-ai-models
+      PAWVISION_INFERENCE_FORMAT: tflite
+      PAWVISION_VALIDATOR_INFERENCE_FORMAT: tflite
+      PAWVISION_VALIDATOR_LABELS_FILENAME: imagenet_class_index.json
+      PAWVISION_ALLOWED_ORIGINS: http://localhost:5173
+    volumes:
+      - ./weights:/app/models:ro
+    mem_limit: 512m
+    memswap_limit: 512m
+    ports: ["8000:8000"]
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:8000
+        VITE_GITHUB_URL: https://github.com
+    environment:
+      VITE_API_URL: http://localhost:8000
+    ports: ["5173:5173"]
+    depends_on: [backend]
